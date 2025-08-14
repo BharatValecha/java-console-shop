@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 **E-Commerce System (Java Project)**
 
 **Description**
@@ -92,3 +93,6 @@ Handles discounts using coupon codes.
 - Allow product search by category
 - Add option to remove items from the cart
 - Implement a GUI interface for easier usage
+=======
+# E-Commerce-System
+>>>>>>> 017b75b05a5da16dcb7ff3a91a5f9e26fa33aa20
