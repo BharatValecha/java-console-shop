@@ -1,7 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
 public class FemaleClothing extends Clothing{
     private String design;
 

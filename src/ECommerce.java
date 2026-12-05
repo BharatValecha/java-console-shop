@@ -1,8 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -34,6 +29,9 @@ public class ECommerce {
         User user = userManager.authenticate(username, password);
 
 
+        if (user == null) {
+            return;
+        }
         String role = user.getRole();
         boolean exit = false;
         while (!exit) {
@@ -43,6 +41,14 @@ public class ECommerce {
                 System.out.println("\n1. View Products\n2. Add to Cart\n3. View Cart\n4. Apply Discount\n5. Exit");
             }
 
+            if (!scanner.hasNext()) {
+                break;
+            }
+            if (!scanner.hasNextInt()) {
+                scanner.next();
+                System.out.println("Enter a menu number.");
+                continue;
+            }
             int choice = scanner.nextInt();
 
             switch (choice) {
@@ -91,6 +97,10 @@ public class ECommerce {
                         System.out.println("2. Male Clothing");
                         System.out.println("3. Female Clothing");
                         int categoryChoice = scanner.nextInt();
+                        if (categoryChoice < 1 || categoryChoice > 3) {
+                            System.out.println("Invalid category!");
+                            break;
+                        }
 
                         System.out.print("Enter Product Name: ");
                         String name = scanner.next();
@@ -145,7 +155,9 @@ public class ECommerce {
                             }
                         }
 
-                        if (product != null) {
+                        if (quantity <= 0) {
+                            System.out.println("Quantity must be at least 1.");
+                        } else if (product != null) {
                             if (product.getProductCount() >= quantity) {
                                 cart.addItem(product, quantity);
                                 System.out.println("Added to cart successfully!");
@@ -171,7 +183,7 @@ public class ECommerce {
                         System.out.print("Enter Coupon Code: ");
                         String couponCode = scanner.next();
                         double discountedTotal = discountSystem.applyDiscount(cart.getTotalPrice(), couponCode);
-                        System.out.println("Discounted Total Price: $" + discountedTotal);
+                        System.out.printf("Discounted Total Price: $%.2f%n", discountedTotal);
                     } else {
                         System.out.println("Invalid choice!");
                     }

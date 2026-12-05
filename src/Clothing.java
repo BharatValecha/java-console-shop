@@ -1,7 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
 public abstract class Clothing extends Product{
     protected String brand;
     protected String size;

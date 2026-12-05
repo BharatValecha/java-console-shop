@@ -1,7 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
 class User {
     private String username;
     private String password;

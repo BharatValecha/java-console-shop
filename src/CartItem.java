@@ -1,7 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
 public class CartItem {
     protected Product product;
     private int quantity;
@@ -16,6 +12,6 @@ public class CartItem {
     }
 
     public String toString() {
-        return product.getName() + " x " + quantity + " = $" + getTotalPrice();
+        return String.format("%s x %d = $%.2f", product.getName(), quantity, getTotalPrice());
     }
 }

@@ -1,7 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
 import java.util.ArrayList;
 
 class UserManager {

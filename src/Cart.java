@@ -1,15 +1,12 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
-
 import java.util.ArrayList;
 
 public class Cart {
     private ArrayList<CartItem> items = new ArrayList<>();
 
     public void addItem(Product product, int quantity) {
-        if (product.productCount >= quantity) {
+        if (quantity <= 0) {
+            System.out.println("Quantity must be at least 1.");
+        } else if (product.productCount >= quantity) {
             items.add(new CartItem(product, quantity));
             product.productCount -= quantity;
         } else {
@@ -30,6 +27,6 @@ public class Cart {
         for (CartItem item : items) {
             System.out.println(item);
         }
-        System.out.println("Total Price: $" + getTotalPrice());
+        System.out.printf("Total Price: $%.2f%n", getTotalPrice());
     }
 }

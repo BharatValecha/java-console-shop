@@ -1,8 +1,3 @@
-/*
-Bharat Valecha
-2600240489-2
-*/
-
 class DiscountSystem {
     private String[] validCoupons = {"ISSE", "Ritsumeikan"};
     private double[] discounts = {0.10, 0.20};
